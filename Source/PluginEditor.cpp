@@ -162,7 +162,6 @@ VocalForgeEditor::VocalForgeEditor (VocalForgeProcessor& p)
     : AudioProcessorEditor (&p), proc (p)
 {
     setLookAndFeel (&lnf);
-    setSize (920, 660);
 
     // ----- main page -----
     addCtl ("turbo",      "TURBO",      Main, false, " %", 0);
@@ -263,6 +262,7 @@ VocalForgeEditor::VocalForgeEditor (VocalForgeProcessor& p)
 
     updateVisibility();
     startTimerHz (30);
+    setSize (920, 660);   // por ultimo: resized() precisa dos controles ja criados
 }
 
 VocalForgeEditor::~VocalForgeEditor() { stopTimer(); setLookAndFeel (nullptr); }
@@ -309,6 +309,8 @@ void VocalForgeEditor::updateVisibility()
 
 void VocalForgeEditor::resized()
 {
+    if (ctls.empty() || tabs.size() < 7) return;
+
     // header buttons
     saveBtn.setBounds (700, 22, 100, 24);
     loadBtn.setBounds (806, 22, 100, 24);
